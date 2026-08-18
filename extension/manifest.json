@@ -6,7 +6,8 @@
   "permissions": ["storage"],
   "host_permissions": [
     "https://notebooklm.google.com/*",
-    "https://notebook.google.com/*"
+    "https://notebook.google.com/*",
+    "https://api.openai.com/*"
   ],
   "background": {
     "service_worker": "dist/background.js"

@@ -14,7 +14,7 @@ const css = `
   vertical-align: middle;
   font-family: "Google Sans", "Segoe UI", system-ui, sans-serif;
 }
-.wrap { position: relative; }
+.wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; }
 button.njk-toggle {
   display: inline-flex;
   align-items: center;
@@ -59,6 +59,16 @@ button.njk-toggle:hover { background: rgb(255 255 255 / 8%); }
 }
 .njk-menu button[aria-selected="true"] { background: rgb(168 199 250 / 18%); }
 .njk-menu button:hover { background: rgb(255 255 255 / 8%); }
+.njk-status {
+  font-size: 11px;
+  color: #c4c7c5;
+  max-width: 11rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.njk-status[data-kind="loading"] { color: #a8c7fa; }
+.njk-status[data-kind="error"] { color: #f2b8b5; }
 `;
 
 function labelFor(id: ModelId): string {
@@ -67,6 +77,16 @@ function labelFor(id: ModelId): string {
 
 export function pickerHostId(): string {
   return HOST_ID;
+}
+
+export function setPickerStatus(message: string, kind: "idle" | "loading" | "ok" | "error"): void {
+  const host = document.getElementById(HOST_ID);
+  const status = host?.shadowRoot?.querySelector(".njk-status");
+  if (!(status instanceof HTMLElement)) {
+    return;
+  }
+  status.textContent = message;
+  status.dataset.kind = kind;
 }
 
 export function mountPicker(host: HTMLElement): void {
@@ -83,6 +103,7 @@ export function mountPicker(host: HTMLElement): void {
         <span class="njk-caret" aria-hidden="true">▾</span>
       </button>
       <div class="njk-menu" role="listbox"></div>
+      <span class="njk-status" data-kind="idle"></span>
     </div>
   `;
 
@@ -141,7 +162,9 @@ export function mountPicker(host: HTMLElement): void {
     event.preventDefault();
     event.stopPropagation();
     apply(id);
-    void setSelectedModel(id);
+    void setSelectedModel(id).catch(() => {
+      /* extension reloaded; refresh the tab */
+    });
     setOpen(false);
     console.log("[Notebook JK] model", id);
   });
@@ -157,6 +180,8 @@ export function mountPicker(host: HTMLElement): void {
     true,
   );
 
-  void getSelectedModel().then(apply);
+  void getSelectedModel().then(apply).catch(() => {
+    /* extension reloaded; refresh the tab */
+  });
   renderMenu();
 }

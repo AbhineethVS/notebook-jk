@@ -53,7 +53,9 @@ function start(): void {
     panel: Boolean(queryElement(SEL.panel)),
     transcript: Boolean(queryElement(SEL.transcript)),
   });
-  void getSelectedModel().then(setSessionModel);
+  void getSelectedModel().then(setSessionModel).catch(() => {
+    /* extension reloaded; refresh the tab */
+  });
   ensurePicker();
   bindIntercept();
 

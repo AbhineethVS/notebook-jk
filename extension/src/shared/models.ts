@@ -6,6 +6,7 @@ export const MODELS = [
 ] as const;
 
 export const DEFAULT_MODEL: ModelId = "gemini";
+export const GPT_API_MODEL = "gpt-4o-mini";
 
 export function isModelId(value: unknown): value is ModelId {
   return value === "gemini" || value === "gpt";

@@ -46,7 +46,7 @@ extension/
 
 ### 4 — Call provider
 
-Content script → background → provider. Question only. Loading + error on the composer.
+**Done 2026-08-18 (tested).** Content → background → OpenAI `gpt-4o-mini`. Question only (no notebook sources). Loading/error on the picker. Reply logged as `[Notebook JK] gpt`.
 
 ### 5 — Inject transcript
 

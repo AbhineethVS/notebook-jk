@@ -1,5 +1,8 @@
 import { SEL } from "../shared/selectors.js";
+import { COMPLETE, type CompleteResponse } from "../shared/messages.js";
 import { getSessionModel } from "../shared/session.js";
+import { deadExtensionMessage, isExtensionDead } from "../shared/runtime.js";
+import { setPickerStatus } from "./picker.js";
 
 let locked = false;
 
@@ -42,19 +45,52 @@ function readAndClearInput(): string {
   return text;
 }
 
-function interceptSend(): void {
-  if (getSessionModel() === "gemini" || locked) {
+async function interceptSend(): Promise<void> {
+  const model = getSessionModel();
+  if (model !== "gpt" || locked) {
     return;
   }
-  locked = true;
   const text = readAndClearInput();
-  window.setTimeout(() => {
-    locked = false;
-  }, 400);
   if (!text) {
     return;
   }
-  console.log("[Notebook JK] intercept", { model: getSessionModel(), text });
+
+  locked = true;
+  setPickerStatus("Thinking…", "loading");
+  console.log("[Notebook JK] intercept", { model, text });
+
+  try {
+    const response = (await chrome.runtime.sendMessage({
+      type: COMPLETE,
+      model: "gpt",
+      text,
+    })) as CompleteResponse | undefined;
+    if (!response?.ok) {
+      const raw = response?.error ?? chrome.runtime.lastError?.message ?? "No reply from extension";
+      const error = /context invalidated/i.test(raw) ? deadExtensionMessage() : raw;
+      setPickerStatus(error, "error");
+      console.warn("[Notebook JK] gpt error", error);
+      return;
+    }
+    setPickerStatus("Reply in console", "ok");
+    console.log("[Notebook JK] gpt", response.text);
+  } catch (error) {
+    const message = isExtensionDead(error) ? deadExtensionMessage() : error instanceof Error ? error.message : "Request failed";
+    setPickerStatus(message, "error");
+    console.warn("[Notebook JK] gpt error", message);
+  } finally {
+    locked = false;
+  }
+}
+
+function runIntercept(): void {
+  void interceptSend().catch((error: unknown) => {
+    if (isExtensionDead(error)) {
+      setPickerStatus(deadExtensionMessage(), "error");
+      return;
+    }
+    console.warn("[Notebook JK] intercept", error);
+  });
 }
 
 function onClick(event: Event): void {
@@ -66,7 +102,7 @@ function onClick(event: Event): void {
   }
   event.preventDefault();
   event.stopImmediatePropagation();
-  interceptSend();
+  runIntercept();
 }
 
 function onKeydown(event: KeyboardEvent): void {
@@ -82,7 +118,7 @@ function onKeydown(event: KeyboardEvent): void {
   }
   event.preventDefault();
   event.stopImmediatePropagation();
-  interceptSend();
+  runIntercept();
 }
 
 export function bindIntercept(): void {

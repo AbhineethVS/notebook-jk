@@ -115,7 +115,7 @@ Injected non-Gemini turns are visual only. Do not write into Gemini history. Do 
 ## Intercept
 
 - If picker is Gemini: do nothing.
-- If picker is GPT (Step 3): capture-phase click + Enter, `preventDefault` / `stopImmediatePropagation`, read+clear the textbox, log `[Notebook JK] intercept`. Do **not** call a provider yet (Step 4).
+- If picker is GPT: capture-phase click + Enter, then content → background → OpenAI (`gpt-4o-mini`). Loading/error on the picker. Reply is logged to the console until Step 5 injects bubbles.
 - Shift+Enter stays newline. Do not intercept Stop.
 - Do not let a double-send hit both Gemini and the extension.
 

@@ -33,7 +33,7 @@ npm run build
 3. **Load unpacked** → select the `extension/` folder
 4. Open a notebook tab (`notebook.google.com` or `notebooklm.google.com`)
 5. Page console should show `[Notebook JK] loaded` and `{ input: true, send: true, ... }`
-6. Click the extension icon (or Details → Extension options) to save a BYOK key
+6. Click the extension icon (or Details → Extension options) to save an **OpenAI** key (needed for GPT)
 
 Reload the extension after each `npm run build`.
 

@@ -10,7 +10,7 @@ PoC: no Notebook JK backend. Keys and chat go from the browser to the **user-cho
 
 ## What leaves the browser (non-Gemini send)
 
-- The question
+- The question (GPT path → `api.openai.com` only)
 - Later phases: selected text / short visible excerpts / source titles
 - Provider API key (to that provider only)
 
