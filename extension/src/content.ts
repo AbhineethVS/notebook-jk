@@ -1,6 +1,7 @@
 import { SEL } from "./shared/selectors.js";
 import { mountPicker, pickerHostId } from "./content/picker.js";
 import { bindIntercept } from "./content/intercept.js";
+import { keepChronological } from "./content/transcript.js";
 import { getSelectedModel } from "./shared/storage.js";
 import { setSessionModel } from "./shared/session.js";
 
@@ -59,8 +60,9 @@ function start(): void {
   ensurePicker();
   bindIntercept();
 
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver((records) => {
     ensurePicker();
+    keepChronological(records);
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 }

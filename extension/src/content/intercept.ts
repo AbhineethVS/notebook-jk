@@ -3,6 +3,7 @@ import { COMPLETE, type CompleteResponse } from "../shared/messages.js";
 import { getSessionModel } from "../shared/session.js";
 import { deadExtensionMessage, isExtensionDead } from "../shared/runtime.js";
 import { setPickerStatus } from "./picker.js";
+import { injectTurn } from "./transcript.js";
 
 let locked = false;
 
@@ -58,6 +59,7 @@ async function interceptSend(): Promise<void> {
   locked = true;
   setPickerStatus("Thinking…", "loading");
   console.log("[Notebook JK] intercept", { model, text });
+  const turn = injectTurn(text, "GPT");
 
   try {
     const response = (await chrome.runtime.sendMessage({
@@ -69,14 +71,17 @@ async function interceptSend(): Promise<void> {
       const raw = response?.error ?? chrome.runtime.lastError?.message ?? "No reply from extension";
       const error = /context invalidated/i.test(raw) ? deadExtensionMessage() : raw;
       setPickerStatus(error, "error");
+      turn?.setAssistant(error, "error");
       console.warn("[Notebook JK] gpt error", error);
       return;
     }
-    setPickerStatus("Reply in console", "ok");
+    setPickerStatus("", "idle");
+    turn?.setAssistant(response.text);
     console.log("[Notebook JK] gpt", response.text);
   } catch (error) {
     const message = isExtensionDead(error) ? deadExtensionMessage() : error instanceof Error ? error.message : "Request failed";
     setPickerStatus(message, "error");
+    turn?.setAssistant(message, "error");
     console.warn("[Notebook JK] gpt error", message);
   } finally {
     locked = false;

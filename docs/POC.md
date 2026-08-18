@@ -87,7 +87,7 @@ Optional extra (chip + composer parent) — paste only if you want it logged:
 | Assistant bubble | `.to-user-container` |
 | Assistant text | `.to-user-container .message-text-content` |
 
-Injected non-Gemini turns are visual only. Do not write into Gemini history. Do not fake citation chips.
+Injected non-Gemini turns are visual only (`div.njk-turn`). Append them at the end of Gemini’s message list. If Gemini later inserts a native turn *before* our turns, move **that new native turn** to the end — do not shuffle old GPT turns. Chronological: whatever was sent last should appear last.
 
 ### Nearby (do not depend on for PoC #1)
 

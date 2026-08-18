@@ -50,7 +50,7 @@ extension/
 
 ### 5 — Inject transcript
 
-User bubble + assistant bubble + model badge. No fake citations.
+**Done 2026-08-18 (tested).** User bubble + assistant bubble + GPT badge in the center chat. New turns stay chronological with native Gemini (last send appears last). Visual only — reload still drops non-Gemini bubbles.
 
 ### 6 — Same-tab follow-ups
 
