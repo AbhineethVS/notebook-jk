@@ -13,7 +13,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!isCompleteRequest(message)) {
     return false;
   }
-  void completeGpt(message.text)
+  void completeGpt(message.messages)
     .then(sendResponse)
     .catch((error: unknown) => {
       const text = error instanceof Error ? error.message : "Request failed";

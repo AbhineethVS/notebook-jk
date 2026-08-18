@@ -1,13 +1,13 @@
 import { getApiKey } from "../shared/storage.js";
 import { GPT_API_MODEL } from "../shared/models.js";
-import type { CompleteResponse } from "../shared/messages.js";
+import type { ChatMessage, CompleteResponse } from "../shared/messages.js";
 
 type OpenAIChatResponse = {
   choices?: Array<{ message?: { content?: string | null } }>;
   error?: { message?: string };
 };
 
-export async function completeGpt(prompt: string): Promise<CompleteResponse> {
+export async function completeGpt(messages: ChatMessage[]): Promise<CompleteResponse> {
   const key = await getApiKey();
   if (!key) {
     return { ok: false, error: "No OpenAI key. Save one in Notebook JK options." };
@@ -21,7 +21,7 @@ export async function completeGpt(prompt: string): Promise<CompleteResponse> {
     },
     body: JSON.stringify({
       model: GPT_API_MODEL,
-      messages: [{ role: "user", content: prompt }],
+      messages,
     }),
   });
 

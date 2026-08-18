@@ -54,7 +54,7 @@ extension/
 
 ### 6 — Same-tab follow-ups
 
-In-memory thread while picker stays non-Gemini. Reload may wipe. Switch to Gemini = native, no bridge.
+**Done 2026-08-18 (tested).** In-memory GPT thread in the content script (this tab’s JS RAM). Send prior GPT user+assistant turns with each follow-up. Reload / new tab wipes it. Gemini switch = native, no bridge — Gemini never gets the GPT thread. Cap: last ~10 exchanges; no extra summarize call.
 
 ### 7 — Gate
 
