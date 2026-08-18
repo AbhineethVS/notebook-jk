@@ -55,6 +55,29 @@ const css = `
 .njk-assistant-body.njk-error { color: #f2b8b5; }
 .njk-assistant-body p { margin: 0 0 0.7em; }
 .njk-assistant-body p:last-child { margin-bottom: 0; }
+.njk-assistant-body pre.njk-code {
+  margin: 0.75em 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #131314;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 4;
+  font-family: "Roboto Mono", ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.njk-assistant-body pre.njk-code code {
+  font: inherit;
+  white-space: inherit;
+}
+.njk-assistant-body code.njk-inline {
+  font-family: "Roboto Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 8%);
+}
 `;
 
 function transcriptRoot(): HTMLElement | null {
@@ -186,10 +209,39 @@ function escapeHtml(text: string): string {
     .replaceAll(">", "&gt;");
 }
 
+function renderProse(text: string): string {
+  if (!text) {
+    return "";
+  }
+  return escapeHtml(text)
+    .replaceAll(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replaceAll(/`([^`\n]+)`/g, '<code class="njk-inline">$1</code>')
+    .replaceAll("\n", "<br>");
+}
+
+function renderCode(lang: string, code: string): string {
+  const body = escapeHtml(code.replace(/\n$/, ""));
+  const langAttr = lang ? ` data-lang="${escapeHtml(lang)}"` : "";
+  return `<pre class="njk-code"${langAttr}><code>${body}</code></pre>`;
+}
+
 function renderBody(text: string): string {
-  const escaped = escapeHtml(text);
-  const withBreaks = escaped.replaceAll("\n", "<br>");
-  return withBreaks.replaceAll(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const chunks: string[] = [];
+  const fence = /```([a-zA-Z0-9_+-]*)[ \t]*\r?\n([\s\S]*?)```/g;
+  let last = 0;
+  for (const match of text.matchAll(fence)) {
+    chunks.push(renderProse(text.slice(last, match.index)));
+    chunks.push(renderCode(match[1], match[2]));
+    last = (match.index ?? 0) + match[0].length;
+  }
+  const rest = text.slice(last);
+  const dangling = /^```([a-zA-Z0-9_+-]*)[ \t]*\r?\n([\s\S]*)$/.exec(rest);
+  if (dangling) {
+    chunks.push(renderCode(dangling[1], dangling[2]));
+  } else {
+    chunks.push(renderProse(rest));
+  }
+  return chunks.join("");
 }
 
 export type InjectedTurn = {

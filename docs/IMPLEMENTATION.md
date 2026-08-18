@@ -58,7 +58,7 @@ extension/
 
 ### 7 — Gate
 
-Use it on a real notebook. Daily-use? Ship-shape PoC. No? Redesign inject. Only then PoC #2 (visible context).
+**Done 2026-08-18 (tested).** Daily-use on a real Java notebook: picker, intercept, GPT bubbles, follow-ups, chronological mix with Gemini. Code fences render with indent. GPT still question-only (no source excerpts). Next: PoC #2 visible context, not RAG-as-compensation.
 
 ## Explicitly not this plan
 
