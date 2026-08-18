@@ -1,5 +1,6 @@
 import { MODELS, type ModelId } from "../shared/models.js";
 import { getSelectedModel, setSelectedModel } from "../shared/storage.js";
+import { setSessionModel } from "../shared/session.js";
 
 const HOST_ID = "njk-picker-host";
 
@@ -112,6 +113,7 @@ export function mountPicker(host: HTMLElement): void {
 
   function apply(id: ModelId): void {
     selected = id;
+    setSessionModel(id);
     labelEl.textContent = labelFor(id);
     renderMenu();
   }

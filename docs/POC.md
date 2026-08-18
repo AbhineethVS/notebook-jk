@@ -115,8 +115,9 @@ Injected non-Gemini turns are visual only. Do not write into Gemini history. Do 
 ## Intercept
 
 - If picker is Gemini: do nothing.
-- If picker is other: `preventDefault` / stop Gemini submit, read the textbox, clear it, show loading, call provider, append bubbles.
-- Do not let a double-send hit both Gemini and the provider.
+- If picker is GPT (Step 3): capture-phase click + Enter, `preventDefault` / `stopImmediatePropagation`, read+clear the textbox, log `[Notebook JK] intercept`. Do **not** call a provider yet (Step 4).
+- Shift+Enter stays newline. Do not intercept Stop.
+- Do not let a double-send hit both Gemini and the extension.
 
 ## Injected transcript
 

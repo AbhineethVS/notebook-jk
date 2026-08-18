@@ -42,7 +42,7 @@ extension/
 
 ### 3 — Intercept
 
-Click + Enter. Gemini → do nothing. Other → block Gemini submit, read+clear textbox, no double-send.
+**Done 2026-08-18 (tested).** Click + Enter. Gemini → native. GPT → block Gemini, read+clear, log `[Notebook JK] intercept`. No provider call yet.
 
 ### 4 — Call provider
 

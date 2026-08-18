@@ -1,5 +1,8 @@
 import { SEL } from "./shared/selectors.js";
 import { mountPicker, pickerHostId } from "./content/picker.js";
+import { bindIntercept } from "./content/intercept.js";
+import { getSelectedModel } from "./shared/storage.js";
+import { setSessionModel } from "./shared/session.js";
 
 console.log("[Notebook JK] loaded");
 
@@ -50,7 +53,9 @@ function start(): void {
     panel: Boolean(queryElement(SEL.panel)),
     transcript: Boolean(queryElement(SEL.transcript)),
   });
+  void getSelectedModel().then(setSessionModel);
   ensurePicker();
+  bindIntercept();
 
   const observer = new MutationObserver(() => {
     ensurePicker();
