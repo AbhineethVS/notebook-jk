@@ -1,0 +1,14 @@
+---
+description: Chrome extension conventions for Notebook JK (MV3, thin injection, no secrets)
+globs: "**/{manifest.json,*.js,*.ts,*.tsx}"
+alwaysApply: false
+---
+
+# Extension conventions
+
+- Manifest V3. Content script for NotebookLM DOM. Optional side panel later, not in PoC.
+- Keep all Gemini selectors in one module. Treat them as volatile; patch, don’t abstract into a framework.
+- Inject beside existing controls. Do not replace the composer or restyle the whole page.
+- API keys only in `chrome.storage.local` via the options page. Never commit keys, never put them in content-script source.
+- Thin intercept: one send path, prevent double-submit to Gemini + provider.
+- Injected messages are visual only — not Gemini conversation state. Do not fake citation chips.

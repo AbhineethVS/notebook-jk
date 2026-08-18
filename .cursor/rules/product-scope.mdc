@@ -1,0 +1,16 @@
+---
+description: Notebook JK product scope — extend NotebookLM, do not clone it
+alwaysApply: true
+---
+
+# Product scope
+
+**Notebook JK** is a Chrome extension inside Gemini Notebook (NotebookLM). Swap the chat brain. Keep Google’s sources, parsing, and Studio.
+
+Do not build: OpenBook, a NotebookLM clone, Studio reimplementation, a PDF/RAG spine, or a VC-moat narrative.
+
+PoC is BYOK. No backend, billing, or hosted keys until `docs/POC.md` passes.
+
+Gemini selected in the picker = never intercept. Native Gemini stays native.
+
+Name is **Notebook JK** (`notebook-jk`). Do not name anything OpenBook. Do not imply this is a Google product.

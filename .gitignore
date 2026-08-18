@@ -1,0 +1,15 @@
+# Secrets / local
+.env
+.env.*
+*.pem
+*.key
+
+# Extension / Node (when code lands)
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor
+.idea/

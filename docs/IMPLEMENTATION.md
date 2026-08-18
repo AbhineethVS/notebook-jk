@@ -1,0 +1,68 @@
+# Implementation plan — PoC #1
+
+Short build sequence. Not a second product. Pass/fail is in [`POC.md`](POC.md). Rules in [`PRODUCT.md`](PRODUCT.md).
+
+**Tagline:** NotebookLM? nah.. NotebookJK!!!!!!!!!
+
+## Goal
+
+On current Gemini Notebook: pick a non-Gemini model, send, see that answer in the center chat. Gemini in the picker stays 100% native.
+
+Stop if it does not feel native. Do not add RAG.
+
+## Stack
+
+Manifest V3 · TypeScript · content script (DOM) · service worker (provider HTTP) · options page (BYOK) · `chrome.storage.local` · no backend · first extra provider: OpenAI **or** Anthropic
+
+## Suggested layout
+
+```text
+extension/
+  manifest.json
+  src/
+    content/          # inject picker, intercept, bubbles
+    background/       # provider fetch; keys never in page JS
+    options/          # BYOK form
+    shared/selectors.ts
+```
+
+## Sequence
+
+### 0 — Inspect (no feature work)
+
+On a live notebook, identify and write into `POC.md` (with UI date):
+
+- composer root, textbox, send, `4 sources` chip
+- transcript root
+
+### 1 — Scaffold
+
+MV3 extension that loads on NotebookLM. Options page stores/reads one API key. Content script logs “Notebook JK loaded.” Load unpacked in Chrome.
+
+### 2 — Picker
+
+Compact `[Model ▾]` beside send. Models: Gemini + one other. Default Gemini.
+
+### 3 — Intercept
+
+Click + Enter. Gemini → do nothing. Other → block Gemini submit, read+clear textbox, no double-send.
+
+### 4 — Call provider
+
+Content script → background → provider. Question only. Loading + error on the composer.
+
+### 5 — Inject transcript
+
+User bubble + assistant bubble + model badge. No fake citations.
+
+### 6 — Same-tab follow-ups
+
+In-memory thread while picker stays non-Gemini. Reload may wipe. Switch to Gemini = native, no bridge.
+
+### 7 — Gate
+
+Use it on a real notebook. Daily-use? Ship-shape PoC. No? Redesign inject. Only then PoC #2 (visible context).
+
+## Explicitly not this plan
+
+Studio, notes-as-history, Gemini-as-retriever, Perplexity, hosted keys, credits, side panel, compare workspace.

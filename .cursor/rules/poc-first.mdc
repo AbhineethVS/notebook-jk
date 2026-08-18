@@ -1,0 +1,19 @@
+---
+description: PoC #1 gate — injection before retrieval or extra features
+alwaysApply: true
+---
+
+# PoC first
+
+Ship this loop before anything else:
+
+1. Compact model dropdown on the composer (near send / `4 sources`)
+2. Intercept send only for non-Gemini models
+3. Call the selected provider with the question
+4. Inject user + assistant bubbles into the center chat with a model badge
+
+Pass = feels native enough to use daily. Fail = redesign. Do not add RAG to compensate.
+
+Parked until PoC passes: Gemini-as-retriever, notes-as-history, Studio, side panel, compare workspace, persisting local threads across reload.
+
+Never dump a whole PDF into the model as the default.
