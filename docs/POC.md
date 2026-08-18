@@ -29,7 +29,7 @@ Gemini selected → zero intercept.
 
 Do **not** use Angular noise as selectors: `ng-tns-*`, `ng-untouched`, `ng-invalid`, `mat-mdc-button-disabled`.
 
-Host: `https://notebooklm.google.com/notebook/*`
+Host: `https://notebook.google.com/notebook/*` and `https://notebooklm.google.com/notebook/*`
 
 ### Live hits
 
@@ -42,7 +42,7 @@ Host: `https://notebooklm.google.com/notebook/*`
 | User bubble | `.from-user-container` | count 10 |
 | Assistant bubble | `.to-user-container` | count 10 (`aiBubbles`) |
 
-Still unresolved (not blocking Step 1): **composer root class** and **`N sources` chip**. Mount the picker with `send.parentElement.insertBefore(picker, send)`.
+Still unresolved: **`N sources` chip class**. Picker mounts as the first child of the prompt box (left end) so send ↔ stop does not shove it around.
 
 ### Confirm snippet (already ran)
 
@@ -76,7 +76,7 @@ Optional extra (chip + composer parent) — paste only if you want it logged:
 | Textbox | `textarea.query-box-input` | Not the Sources search box |
 | Send | `button.submit-button` | Circular arrow |
 | Sources chip | text `/^\d+\s+sources?$/i` near send | Class unknown |
-| Picker mount | before send | `insertBefore(picker, send)` |
+| Picker mount | first child of prompt box (left) | Stable when send becomes Stop |
 
 ### Transcript (inject replies here)
 

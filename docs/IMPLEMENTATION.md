@@ -38,7 +38,7 @@ extension/
 
 ### 2 — Picker
 
-Compact `[Model ▾]` beside send. Models: Gemini + one other. Default Gemini.
+**Done 2026-08-18 (tested).** Compact `[Gemini ▾]` on the **left** of the prompt box. Models: Gemini + GPT. Default Gemini. Stays put when send becomes Stop. No intercept yet.
 
 ### 3 — Intercept
 

@@ -4,11 +4,13 @@
   "version": "0.0.1",
   "description": "NotebookLM? nah.. NotebookJK!!!!!!!!!",
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch"
+    "build": "tsc --noEmit && npm run build:js",
+    "build:js": "esbuild extension/src/content.ts extension/src/background.ts extension/src/options.ts --bundle --format=iife --outdir=extension/dist",
+    "watch": "npm run build:js -- --watch"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",
+    "esbuild": "^0.28.2",
     "typescript": "^5.6.3"
   }
 }

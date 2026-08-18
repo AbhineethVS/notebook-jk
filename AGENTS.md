@@ -19,4 +19,6 @@ Product name: **Notebook JK**. Repo / package id: `notebook-jk`. Avoid “OpenBo
 - Keep the injection layer thin. Expect Google UI breakages.
 - Gemini selected in the picker = do not intercept. Native path stays native.
 
+When a step in `docs/IMPLEMENTATION.md` is complete **and the user confirms it works**, commit and push to origin in that turn. Do not wait to be asked again.
+
 OpenBook material in this folder (if any) is archived. Ignore it for implementation.

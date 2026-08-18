@@ -5,7 +5,7 @@
     "moduleResolution": "bundler",
     "strict": true,
     "skipLibCheck": true,
-    "outDir": "extension/dist",
+    "noEmit": true,
     "rootDir": "extension/src",
     "lib": ["ES2022", "DOM"],
     "types": ["chrome"]

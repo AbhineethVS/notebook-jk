@@ -1,0 +1,13 @@
+---
+description: Push to origin after each PoC step is complete and tested
+alwaysApply: true
+---
+
+# Push after a tested step
+
+When an implementation step is **complete and the user has confirmed it works**, commit and `git push` to `origin` in the same turn.
+
+- Do this without asking again. This repo’s standing instruction.
+- Do **not** push mid-step, untested, or broken builds.
+- Do **not** push secrets, API keys, or `node_modules`.
+- Keep the commit focused on that step. Follow the existing git commit protocol.

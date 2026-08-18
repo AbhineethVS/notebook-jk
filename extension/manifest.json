@@ -4,16 +4,20 @@
   "version": "0.0.1",
   "description": "NotebookLM? nah.. NotebookJK!!!!!!!!!",
   "permissions": ["storage"],
-  "host_permissions": ["https://notebooklm.google.com/*"],
+  "host_permissions": [
+    "https://notebooklm.google.com/*",
+    "https://notebook.google.com/*"
+  ],
   "background": {
-    "service_worker": "dist/background.js",
-    "type": "module"
+    "service_worker": "dist/background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://notebooklm.google.com/*"],
+      "matches": [
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*"
+      ],
       "js": ["dist/content.js"],
-      "type": "module",
       "run_at": "document_idle"
     }
   ],

@@ -31,7 +31,7 @@ npm run build
 1. Chrome → `chrome://extensions`
 2. Enable **Developer mode**
 3. **Load unpacked** → select the `extension/` folder
-4. Open a [Gemini Notebook](https://notebooklm.google.com) tab
+4. Open a notebook tab (`notebook.google.com` or `notebooklm.google.com`)
 5. Page console should show `[Notebook JK] loaded` and `{ input: true, send: true, ... }`
 6. Click the extension icon (or Details → Extension options) to save a BYOK key
 
