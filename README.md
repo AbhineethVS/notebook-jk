@@ -8,7 +8,7 @@ Not a NotebookLM clone. OpenBook work in this folder is parked.
 
 ## Status
 
-Docs and agent rules only. PoC extension not scaffolded yet.
+PoC Step 1 scaffold. Load unpacked after `npm run build`. No picker yet.
 
 PoC gate: dropdown on the composer → intercept non-Gemini send → provider reply appears in the center chat.
 
@@ -21,9 +21,21 @@ PoC gate: dropdown on the composer → intercept non-Gemini send → provider re
 - [docs/PRIVACY.md](docs/PRIVACY.md) — what leaves the browser
 - [docs/BILLING.md](docs/BILLING.md) — BYOK now, credits later
 
-## Install
+## Install (unpacked)
 
-No extension build yet.
+```bash
+npm install
+npm run build
+```
+
+1. Chrome → `chrome://extensions`
+2. Enable **Developer mode**
+3. **Load unpacked** → select the `extension/` folder
+4. Open a [Gemini Notebook](https://notebooklm.google.com) tab
+5. Page console should show `[Notebook JK] loaded` and `{ input: true, send: true, ... }`
+6. Click the extension icon (or Details → Extension options) to save a BYOK key
+
+Reload the extension after each `npm run build`.
 
 ## Agent setup
 

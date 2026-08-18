@@ -34,7 +34,7 @@ extension/
 
 ### 1 — Scaffold
 
-MV3 extension that loads on NotebookLM. Options page stores/reads one API key. Content script logs “Notebook JK loaded.” Load unpacked in Chrome.
+**Done 2026-08-18.** Load unpacked `extension/` after `npm run build`. Content script logs `[Notebook JK] loaded` plus composer probe. Options page stores one key in `chrome.storage.local`.
 
 ### 2 — Picker
 

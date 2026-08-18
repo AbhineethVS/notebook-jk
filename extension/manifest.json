@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Notebook JK",
+  "version": "0.0.1",
+  "description": "NotebookLM? nah.. NotebookJK!!!!!!!!!",
+  "permissions": ["storage"],
+  "host_permissions": ["https://notebooklm.google.com/*"],
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://notebooklm.google.com/*"],
+      "js": ["dist/content.js"],
+      "type": "module",
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Notebook JK"
+  }
+}
