@@ -9,8 +9,8 @@ Read `docs/POC.md` and `docs/PRODUCT.md` before changing injection code.
 
 ## Workflow
 
-1. Inspect the live composer: textbox, send control, `4 sources` chip, transcript root.
-2. Put every selector in one module. Record them in `docs/POC.md` with the UI date.
+1. Confirm selectors in `docs/POC.md` (console snippet on a live notebook) before coding.
+2. Put every selector in one module. When Google breaks them, patch the module and the breakage log in `docs/POC.md`.
 3. Inject a compact `[Model ▾]` beside send. Do not rebuild the composer.
 4. Bind click-send and Enter.
 5. If picker is Gemini: return; do not intercept.

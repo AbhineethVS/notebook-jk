@@ -25,15 +25,92 @@ Gemini selected → zero intercept.
 
 ## Selectors
 
-Unknown until we inspect a live page. When PoC code lands, list:
+**Status (2026-08-18): live-verified** on an open Gemini Notebook (10 user + 10 Gemini bubbles already in the transcript).
 
-- Composer root
-- Textbox
-- Send button
-- Chat transcript root
-- Message bubble templates (user / assistant)
+Do **not** use Angular noise as selectors: `ng-tns-*`, `ng-untouched`, `ng-invalid`, `mat-mdc-button-disabled`.
 
-Treat every selector as volatile.
+Host: `https://notebooklm.google.com/notebook/*`
+
+### Live hits
+
+| Role | Use this | Observed |
+|---|---|---|
+| Panel | `chat-panel` | `chat-panel` |
+| Textbox | `textarea.query-box-input` | Also has `cdk-textarea-autosize`, Material autocomplete classes. Re-query; don’t keep a handle. |
+| Send | `button.submit-button` | `mdc-icon-button`. Disabled when the box is empty — expected. |
+| Transcript | `chat-panel .chat-panel-content` | `div.chat-panel-content` |
+| User bubble | `.from-user-container` | count 10 |
+| Assistant bubble | `.to-user-container` | count 10 (`aiBubbles`) |
+
+Still unresolved (not blocking Step 1): **composer root class** and **`N sources` chip**. Mount the picker with `send.parentElement.insertBefore(picker, send)`.
+
+### Confirm snippet (already ran)
+
+```js
+({
+  input: document.querySelector("textarea.query-box-input, textarea[aria-label='Query box'], textarea[placeholder='Start typing...']"),
+  send: document.querySelector("button.submit-button[aria-label='Submit'], button.submit-button"),
+  panel: document.querySelector("chat-panel"),
+  transcript: document.querySelector("chat-panel .chat-panel-content, [role='log']"),
+  userBubbles: document.querySelectorAll(".from-user-container").length,
+  aiBubbles: document.querySelectorAll(".to-user-container").length,
+})
+```
+
+Optional extra (chip + composer parent) — paste only if you want it logged:
+
+```js
+(() => {
+  const send = document.querySelector("button.submit-button");
+  const chip = [...(send?.parentElement?.querySelectorAll("button, span, div") ?? [])]
+    .find((el) => /^\d+\s+sources?$/i.test(el.textContent.trim()));
+  return { composerParent: send?.parentElement?.className, chip: chip?.className, chipText: chip?.textContent.trim() };
+})()
+```
+
+### Chat composer (inject here)
+
+| Role | Selector | Notes |
+|---|---|---|
+| Panel | `chat-panel` | Chat column |
+| Textbox | `textarea.query-box-input` | Not the Sources search box |
+| Send | `button.submit-button` | Circular arrow |
+| Sources chip | text `/^\d+\s+sources?$/i` near send | Class unknown |
+| Picker mount | before send | `insertBefore(picker, send)` |
+
+### Transcript (inject replies here)
+
+| Role | Selector |
+|---|---|
+| Transcript root | `chat-panel .chat-panel-content` |
+| User bubble | `.from-user-container` |
+| Assistant bubble | `.to-user-container` |
+| Assistant text | `.to-user-container .message-text-content` |
+
+Injected non-Gemini turns are visual only. Do not write into Gemini history. Do not fake citation chips.
+
+### Nearby (do not depend on for PoC #1)
+
+| Role | Selector | Why listed |
+|---|---|---|
+| Source row | `.single-source-container` | Later: respect unchecked sources |
+| Source title | `.source-title` | v1 context |
+| Select all | `input[aria-label='Select all sources']` | v1 context |
+| Copy reply | `button[aria-label='Copy model response to clipboard']` | Optional chrome |
+| Save to note | `button[aria-label='Save message to a note']` | Parked (notes-as-history) |
+
+### Breakage log
+
+| Date | What broke | Fix |
+|---|---|---|
+| — | — | — |
+
+### Intercept extras (from others’ breakage)
+
+- Textarea can **re-mount** after the first character. Re-query before read/clear.
+- Enter submits; Shift+Enter should stay newline (native).
+- Guard double-send (click + Enter).
+- No unofficial chat RPCs in PoC (`GenerateFreeFormStreamed` etc.). DOM only.
 
 ## Intercept
 

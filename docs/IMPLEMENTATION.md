@@ -30,10 +30,7 @@ extension/
 
 ### 0 — Inspect (no feature work)
 
-On a live notebook, identify and write into `POC.md` (with UI date):
-
-- composer root, textbox, send, `4 sources` chip
-- transcript root
+**Done 2026-08-18 (live-verified).** `query-box-input`, `submit-button`, `chat-panel`, `.chat-panel-content`, bubble classes all present. Sources-chip class still unknown; mount picker before send.
 
 ### 1 — Scaffold
 

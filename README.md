@@ -1,6 +1,6 @@
 # Notebook JK
 
-notebookLM? nah.. NotebookJK!!!!!!!!!
+NotebookLM? nah.. NotebookJK!!!!!!!!!
 
 Chrome extension that stays inside **Gemini Notebook (NotebookLM)** and lets you pick the chat model (GPT / Claude / Perplexity / Gemini) without leaving the notebook.
 
